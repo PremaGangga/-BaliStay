@@ -1,0 +1,37 @@
+# BaliStay - pgAdmin lokal. Simpan di samping compose.yaml.
+# Untuk mengganti sandi awal, atur BALISTAY_PGADMIN_PASSWORD di .env
+# sebelum pertama kali menjalankan pgAdmin.
+services:
+  pgadmin:
+    image: dpage/pgadmin4:9.20
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@balistay.com
+      PGADMIN_DEFAULT_PASSWORD: "${BALISTAY_PGADMIN_PASSWORD:-BaliPgDemo5!}"
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+    configs:
+      - source: balistay_servers
+        target: /pgadmin4/servers.json
+volumes:
+  pgadmin_data:
+configs:
+  balistay_servers:
+    content: |
+      {
+        "Servers": {
+          "1": {
+            "Name": "BaliStay",
+            "Group": "Servers",
+            "Host": "db",
+            "Port": 5432,
+            "MaintenanceDB": "postgres",
+            "Username": "postgres",
+            "ConnectionParameters": {"sslmode": "prefer", "connect_timeout": 10}
+          }
+        }
+      }
