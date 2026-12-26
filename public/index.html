@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BaliStay</title>
+    <link rel="stylesheet" href="stay.css" />
+    <script src="icons.js" defer></script>
+    <script src="stay.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <button class="brand" data-do="home">
+          <img src="logo.svg" alt="" />BaliStay
+        </button>
+        <nav aria-label="Menu utama">
+          <button data-do="home">Beranda</button>
+          <button data-do="search">Cari Penginapan</button>
+          <button data-do="regions">Destinasi</button>
+          <button data-do="orders">Pesanan Saya</button>
+        </nav>
+        <button class="login" data-do="login">Login</button>
+      </div>
+    </header>
+    <main>
+      <div class="wrap"><p class="loading">Menyiapkan penginapan…</p></div>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <div class="brand"><img src="logo.svg" alt="" />BaliStay</div>
+        <span
+          >Simulasi reservasi · Foto ilustrasi · Tanpa pembayaran nyata</span
+        >
+      </div>
+    </footer>
+    <div id="busy" hidden role="status">Memproses…</div>
+  </body>
+</html>
